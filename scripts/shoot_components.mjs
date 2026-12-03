@@ -58,16 +58,16 @@ function locatePreview() {
   };
   const h1 = document.querySelector("main h1, h1");
   const minTop = h1 ? h1.getBoundingClientRect().bottom + window.scrollY : 0;
-  const skip = el => el.closest("nav, aside, header, footer, pre, code, [role=tablist], [role=navigation]");
+  const skip = el => el.closest("nav, aside, footer, pre, code, [role=navigation]") || el.closest("body > header");
   // Candidates: explicit preview containers first, then large boxed areas below the title
-  const named = [...document.querySelectorAll('[data-preview], [class*="preview" i], [id*="preview" i], [class*="demo" i], [class*="example" i], [class*="playground" i], iframe')]
+  const named = [...document.querySelectorAll('[data-preview], [role=tabpanel], [class*="preview" i], [id*="preview" i], [class*="demo" i], [class*="example" i], [class*="playground" i], [class*="showcase" i], iframe')]
     .filter(el => vis(el) && !skip(el));
   const boxed = [...document.querySelectorAll("main div, main section, div")].filter(el => {
     if (!vis(el) || skip(el)) return false;
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
     const top = r.top + window.scrollY;
     const framed = s.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderRadius) > 4;
-    return framed && r.width > 280 && r.height > 160 && r.height < 1400 && top >= minTop - 4 && top < minTop + 900;
+    return framed && r.width > 280 && r.height > 160 && r.height < 1600 && top >= minTop - 4 && top < minTop + 1400;
   });
   const pick = (named.find(el => { const r = el.getBoundingClientRect(); return r.width > 200 && r.height > 80 && r.top + window.scrollY >= minTop - 4; })) ||
                boxed.sort((a, b) => (a.getBoundingClientRect().top - b.getBoundingClientRect().top) ||
@@ -124,10 +124,21 @@ async function worker() {
     try {
       await page.goto(url, { waitUntil: "networkidle", timeout: 45000 }).catch(() => page.waitForTimeout(3000));
       await page.waitForTimeout(1500);
-      const box = await page.evaluate(locatePreview);
-      if (!box || box.w < 20 || box.h < 20) throw new Error("no preview found");
+      let box = await page.evaluate(locatePreview);
+      let note = "";
+      if (!box || box.w < 20 || box.h < 20) {
+        // Fallback: the main column just under the title, where docs show the demo
+        box = await page.evaluate(() => {
+          const h1 = document.querySelector("main h1, h1");
+          const main = document.querySelector("main") || document.body;
+          const m = main.getBoundingClientRect();
+          const top = (h1 ? h1.getBoundingClientRect().bottom : m.top) + scrollY + 16;
+          return { x: m.left + scrollX, y: top, w: Math.min(m.width, 1000), h: 640 };
+        });
+        note = " (fallback: first screen under the title, check it)";
+      }
       await page.screenshot({ path: join(out, `${name}.png`), clip: { x: box.x, y: box.y, width: box.w, height: box.h }, fullPage: true });
-      console.log(`ok ${name}`);
+      console.log(`ok ${name}${note}`);
     } catch (e) {
       console.log(`failed ${name} (${String(e.message || e).split("\n")[0]})`);
     } finally {
