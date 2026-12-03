@@ -3,11 +3,10 @@
 
 Usage: python3 build_picker.py plan/picker.json plan/img plan/site
 
-Writes plan/site/index.html (font embedded) and plan/site/img/*.jpg (resized when
+Writes plan/site/index.html (Logiaweb look and font embedded) and plan/site/img/*.jpg (resized when
 Pillow is installed, copied otherwise). Each option with a "name" gets the picture
 img/<name>.(png|jpg) if one exists. Prints the page path.
 """
-import base64
 import json
 import os
 import shutil
@@ -58,9 +57,10 @@ def main():
 
     html = (skill / "assets" / "picker-template.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    html = html.replace("__TITLE__", data.get("title", "Build plan").replace("<", "&lt;")).replace("__DATA__", payload)
-    font = skill / "assets" / "AlloVariable.woff2"
-    html = html.replace("ALLO_FONT_SRC", "data:font/woff2;base64," + base64.b64encode(font.read_bytes()).decode("ascii"))
+    html = html.replace("__TITLE__", data.get("title", "Build plan").replace("*", "").replace("<", "&lt;")).replace("__DATA__", payload)
+    sys.path.insert(0, str(here))
+    from brand import brand
+    html = brand(html)
     (out / "index.html").write_text(html, encoding="utf-8")
     print(out / "index.html")
     if missing:

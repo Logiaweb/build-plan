@@ -31,6 +31,8 @@ Write `plan/picker.json` (see `references/picker-example.json` for a full real e
 - `fit`: how the library maps to the project's style guide, as `[what, decision]` pairs (Colour, Corners, Type, Dark mode).
 - `promptIntro` and `promptOutro`: the first and last lines of the prompt the user will copy. Intro: "Build <project> following the plan we agreed on, with these <library> components:". Outro: "Use these exact components, map them to the <project> style as planned, keep everything else from the plan, and start the build."
 
+- `title`: "<Project> web app: pick your *components*". Wrap one word in `*stars*`: it shows in the orange serif highlight.
+
 Use the project's real names and words. No lorem ipsum.
 
 ## 3. Take a picture of every option
@@ -48,7 +50,7 @@ Write `plan/components.txt`, one line per option that has a `name`: `name docs-a
 
 `python3 .claude/skills/build-plan/scripts/build_picker.py plan/picker.json plan/img plan/site`
 
-It writes `plan/site/index.html` (design, font and behaviour already done, don't edit it) and `plan/site/img/`. It lists any option still missing a picture.
+It writes `plan/site/index.html` (Logiaweb design, font, footer and behaviour already done, don't edit it) and `plan/site/img/`. It lists any option still missing a picture.
 
 - If the Artifact tool is available, publish `plan/site/index.html` plus every file in `plan/site/img/` (served as `img/<file>`) and give the user the link.
 - If it isn't, open it: `open plan/site/index.html` on Mac.
@@ -63,4 +65,4 @@ In the chat, give only the link and this line:
 
 Build nothing until the prompt comes back. When it does, build with exactly those components (when a slot lists several "together", use each where it fits, for example a user menu and a team switcher side by side); if something has to change during the build, say what and why in one line.
 
-The Allo font is by Josh Puckett, under the SIL Open Font License (assets/OFL.txt).
+The Inter Tight font is by The Inter Project Authors and Instrument Serif by The Instrument Serif Project Authors, under the SIL Open Font License (assets/OFL-*.txt).

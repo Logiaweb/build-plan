@@ -1,5 +1,5 @@
 {
-  "title": "Seal web app: pick your components",
+  "title": "Seal web app: pick your *components*",
   "library": "Arc",
   "summary": "The plan is set: a front-end-only app on the site's stack (Next 16, React 19, pnpm) with seeded demo data, five screens, and Arc as the kit. For each piece, pick the Arc component you like best. The first one is the plan's pick. Pictures show Arc's own look, before the Seal style goes on.",
   "screens": [
