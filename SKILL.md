@@ -52,14 +52,14 @@ It writes `plan/site/index.html` (design, font and behaviour already done, don't
 - If the Artifact tool is available, publish `plan/site/index.html` plus every file in `plan/site/img/` (served as `img/<file>`) and give the user the link.
 - If it isn't, open it: `open plan/site/index.html` on Mac.
 
-The page shows each screen with its slots, the pictures side by side, the plan's pick marked "In the plan", Pro tags, a "Free only" filter, the decisions, and a bottom bar with "Copy the build prompt".
+The page shows each screen with its slots, the pictures side by side (one or several picks per slot), the plan's pick marked "In the plan", Pro tags, a "Free only" filter, the decisions, and a bottom bar with "Copy the build prompt".
 
 ## 5. Hand it over
 
 In the chat, give only the link and this line:
 
-"Pick a component for each slot (the plan's choice is already selected), answer the decisions, then press Copy the build prompt and paste it here."
+"Pick a component for each slot (the plan's choice is already selected; click a card's round tick to keep more than one), answer the decisions, then press Copy the build prompt and paste it here."
 
-Build nothing until the prompt comes back. When it does, build with exactly those components; if something has to change during the build, say what and why in one line.
+Build nothing until the prompt comes back. When it does, build with exactly those components (when a slot lists several "together", use each where it fits, for example a user menu and a team switcher side by side); if something has to change during the build, say what and why in one line.
 
 The Allo font is by Josh Puckett, under the SIL Open Font License (assets/OFL.txt).

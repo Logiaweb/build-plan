@@ -6,7 +6,7 @@
 <title>__TITLE__</title>
 <style>
 /* VOICE  calm, a plan you finish by choosing
-   IDEA   a shop window of components: pick one per slot, take the prompt home
+   IDEA   a shop window of components: pick one or more per slot, take the prompt home
    PICTURE real component pictures, side by side, one row per slot
    COLOUR white, black, greys; soft blue only for the prompt bar and decisions
    TYPE   Allo only, three sizes */
@@ -64,6 +64,9 @@ details.fit[open] summary::after{content:" -"}
 .tag.plan{background:var(--blue-bg);color:var(--blue)}
 .tick{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1.5px solid #cfcfcf;background:#fff;display:grid;place-items:center}
 .opt[aria-checked=true] .tick{background:#111;border-color:#111}
+.tick::before{content:"";position:absolute;inset:-10px}
+.opt[aria-checked=false] .tick:hover::after{content:"+";font-size:18px;line-height:1;color:#111}
+.opt[aria-checked=false] .tick:hover{border-color:#111}
 .opt[aria-checked=true] .tick::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 .customs{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
 .customs div{border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
@@ -97,6 +100,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 <header class="wrap top">
   <h1 id="title"></h1>
   <p class="lede" id="summary"></p>
+  <p class="lede" style="color:var(--mute)">The plan's pick is already selected. Click a card to swap to it. Click its round tick to add it instead, when you want to keep more than one.</p>
   <div class="screens" id="screens"></div>
   <details class="fit" id="fitbox"><summary id="fitsum"></summary><dl class="fitlist" id="fit"></dl></details>
 </header>
@@ -134,8 +138,8 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
     const custom = !o.name;
     const pic = custom ? `<div class="none">${esc(o.note || "Built custom")}</div>`
       : (o.image ? `<img src="${esc(o.image)}" alt="${esc(o.title)}, from ${esc(D.library)}'s docs">` : `<div class="none">No preview available</div>`);
-    return `<button type="button" role="radio" class="opt${custom ? " custom" : ""}${o.pro ? " is-pro" : ""}" data-slot="${esc(sl.id)}" data-i="${i}" aria-checked="false">
-      <span class="tick" aria-hidden="true"></span>
+    return `<button type="button" role="checkbox" class="opt${custom ? " custom" : ""}${o.pro ? " is-pro" : ""}" data-slot="${esc(sl.id)}" data-i="${i}" aria-checked="false">
+      <span class="tick" data-add title="Add or remove (keep several)"></span>
       <div class="pic">${pic}</div>
       <div class="cap"><span class="name">${esc(o.title)}${o.pro ? ` <span class="tag pro">Pro</span>` : ""}${custom ? ` <span class="tag">custom</span>` : ""}${i === (sl.default || 0) ? ` <span class="tag plan">In the plan</span>` : ""}</span>${o.name && o.note ? `<span class="note">${esc(o.note)}</span>` : ""}</div>
     </button>`;
@@ -148,7 +152,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
       ${s.slots.map(sl => `
         <div class="slot">
           <header><h3>${esc(sl.label)}</h3>${sl.use ? `<p>${esc(sl.use)}</p>` : ""}</header>
-          <div class="opts" role="radiogroup" aria-label="${esc(sl.label)}">${sl.options.map((o, i) => optCard(sl, o, i)).join("")}</div>
+          <div class="opts" role="group" aria-label="${esc(sl.label)}">${sl.options.map((o, i) => optCard(sl, o, i)).join("")}</div>
         </div>`).join("")}
       ${(s.custom || []).length ? `<div class="customs">${s.custom.map(([n, w]) => `<div><b>${esc(n)}</b> <span>custom: ${esc(w)}</span></div>`).join("")}</div>` : ""}
     </section>`).join("") +
@@ -158,31 +162,38 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
   const slots = {}; D.sections.forEach(s => s.slots.forEach(sl => slots[sl.id] = { ...sl, screen: s.screen }));
   const qs = {}; (D.decisions || []).forEach(q => qs[q.id] = q);
   const reset = () => {
-    Object.values(slots).forEach(sl => pick[sl.id] = sl.default || 0);
+    Object.values(slots).forEach(sl => pick[sl.id] = [sl.default || 0]);
     Object.values(qs).forEach(q => dec[q.id] = q.default || 0);
   };
   reset();
-  Object.entries(saved.pick || {}).forEach(([k, v]) => { if (slots[k] && slots[k].options[v]) pick[k] = v; });
+  Object.entries(saved.pick || {}).forEach(([k, v]) => { const a = [].concat(v).filter(i => slots[k] && slots[k].options[i]); if (a.length) pick[k] = a; });
   Object.entries(saved.dec || {}).forEach(([k, v]) => { if (qs[k] && qs[k].options[v] != null) dec[k] = v; });
 
   const render = () => {
-    document.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-checked", String(pick[b.dataset.slot] === +b.dataset.i)));
+    document.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-checked", String(pick[b.dataset.slot].includes(+b.dataset.i))));
     document.querySelectorAll("[data-q]").forEach(b => b.setAttribute("aria-checked", String(dec[b.dataset.q] === +b.dataset.i)));
     document.querySelectorAll(".opt.is-pro").forEach(b => b.classList.toggle("hide", freeOnly));
-    const changed = Object.values(slots).filter(sl => pick[sl.id] !== (sl.default || 0)).length;
-    const n = Object.keys(slots).length;
+    const changed = Object.values(slots).filter(sl => pick[sl.id].length !== 1 || pick[sl.id][0] !== (sl.default || 0)).length;
+    const n = Object.values(pick).reduce((a, p) => a + p.length, 0);
     $("status").innerHTML = `<b>${n} components picked</b> · ${changed ? `${changed} changed from the plan` : "all as in the plan"}. Copy the prompt and paste it back in the chat.`;
     try { localStorage.setItem(KEY, JSON.stringify({ pick, dec })); } catch {}
   };
 
   document.addEventListener("click", e => {
     const o = e.target.closest(".opt");
-    if (o) { pick[o.dataset.slot] = +o.dataset.i; render(); return; }
+    if (o) {
+      const s = o.dataset.slot, i = +o.dataset.i, cur = pick[s], add = e.shiftKey || e.metaKey || e.target.closest("[data-add]");
+      const isCustom = !slots[s].options[i].name;
+      if (!add) pick[s] = [i];
+      else if (cur.includes(i)) { if (cur.length > 1) pick[s] = cur.filter(x => x !== i); }
+      else pick[s] = isCustom ? [i] : cur.filter(x => slots[s].options[x].name).concat(i).sort((a, b) => a - b);
+      render(); return;
+    }
     const q = e.target.closest("[data-q]");
     if (q) { dec[q.dataset.q] = +q.dataset.i; render(); return; }
     if (e.target.id === "freeOnly") {
       freeOnly = !freeOnly; e.target.setAttribute("aria-pressed", String(freeOnly));
-      if (freeOnly) Object.values(slots).forEach(sl => { if (sl.options[pick[sl.id]]?.pro) { const f = sl.options.findIndex(x => !x.pro); if (f >= 0) pick[sl.id] = f; } });
+      if (freeOnly) Object.values(slots).forEach(sl => { const a = pick[sl.id].filter(i => !sl.options[i].pro); if (a.length) pick[sl.id] = a; else { const f = sl.options.findIndex(x => !x.pro); if (f >= 0) pick[sl.id] = [f]; } });
       render();
     }
   });
@@ -191,7 +202,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
     if (!o || !["ArrowRight","ArrowLeft","ArrowDown","ArrowUp"].includes(e.key)) return;
     const sibs = [...o.parentElement.children].filter(x => !x.classList.contains("hide"));
     const i = sibs.indexOf(o) + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1);
-    const t = sibs[(i + sibs.length) % sibs.length]; t.focus(); t.click(); e.preventDefault();
+    const t = sibs[(i + sibs.length) % sibs.length]; t.focus(); e.preventDefault();
   });
   $("reset").onclick = () => { reset(); render(); };
 
@@ -200,8 +211,10 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
     D.sections.forEach(s => {
       lines.push(s.screen);
       s.slots.forEach(sl => {
-        const o = sl.options[pick[sl.id]];
-        lines.push(o.name ? `- ${sl.label}: ${o.title}${o.pro ? " (Pro)" : ""}${o.docs ? ` - ${o.docs}` : ""}` : `- ${sl.label}: build it custom (${o.note || "from free parts"})`);
+        const os = pick[sl.id].map(i => sl.options[i]);
+        if (!os[0].name) lines.push(`- ${sl.label}: build it custom (${os[0].note || "from free parts"})`);
+        else if (os.length === 1) lines.push(`- ${sl.label}: ${os[0].title}${os[0].pro ? " (Pro)" : ""}${os[0].docs ? ` - ${os[0].docs}` : ""}`);
+        else { lines.push(`- ${sl.label}: use all of these together`); os.forEach(o => lines.push(`  - ${o.title}${o.pro ? " (Pro)" : ""}${o.docs ? ` - ${o.docs}` : ""}`)); }
       });
       (s.custom || []).forEach(([n, w]) => lines.push(`- ${n}: custom, as planned (${w})`));
       lines.push("");
