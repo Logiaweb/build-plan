@@ -24,6 +24,7 @@ Write `plan/picker.json` (see `references/picker-example.json` for a full real e
 - **Option 1 is always the plan's pick** (`default: 0`).
 - Add **up to 2 alternatives from the same library** that do the same job differently (a dropdown menu vs a context menu vs a split button). Real alternatives only: if nothing else in the library fits, the slot has 1 option. Never pad with near-copies (three looks of the same switch).
 - If the plan builds something custom where the library has a part, the custom build is one option (`"name": null`, with the reason in `note`) and the library part is another.
+- **One or several.** By default the user can keep several options in a slot (a user menu and a team switcher can live side by side). Add `"single": true` when two picks would fight over the same place or job, so the slot keeps one choice and shows "Pick one". This applies to the navigation, the page header or layout, the theme switch, the main view of a screen (board, table, list), a form's flow, an input for one value (amount, date, client), the confirm method for one action, and loading states.
 - Each option: `name` (the picture's file name, kebab-case), `title`, `docs` (the docs page address), `pro` (true for paid), `note` (one short line: what's different about this one).
 - Pieces that are custom with no library alternative go in the section's `custom` list as `[name, why]`.
 - `decisions`: the plan's open questions (at most 3), each with options and the recommended one as `default`.
@@ -58,7 +59,7 @@ The page shows each screen with its slots, the pictures side by side (one or sev
 
 In the chat, give only the link and this line:
 
-"Pick a component for each slot (the plan's choice is already selected; click a card to add it or remove it, you can keep more than one), answer the decisions, then press Copy the build prompt and paste it here."
+"Pick a component for each slot (the plan's choice is already selected; click a card to add it or remove it; slots marked Pick one keep a single choice), answer the decisions, then press Copy the build prompt and paste it here."
 
 Build nothing until the prompt comes back. When it does, build with exactly those components (when a slot lists several "together", use each where it fits, for example a user menu and a team switcher side by side); if something has to change during the build, say what and why in one line.
 

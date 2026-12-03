@@ -1,837 +1,853 @@
 {
- "title": "Seal web app: pick your components",
- "library": "Arc",
- "summary": "The plan is set: a front-end-only app on the site's stack (Next 16, React 19, pnpm) with seeded demo data, five screens, and Arc as the kit. For each piece, pick the Arc component you like best. The first one is the plan's pick. Pictures show Arc's own look, before the Seal style goes on.",
- "screens": [
-  {
-   "name": "Onboarding",
-   "line": "Two steps, ending on the empty board."
-  },
-  {
-   "name": "Project board",
-   "line": "Six columns from Proposal sent to Paid."
-  },
-  {
-   "name": "Project detail",
-   "line": "Next step, funding checklist, activity."
-  },
-  {
-   "name": "New project",
-   "line": "Proposal form with a live client preview."
-  },
-  {
-   "name": "Client fund and approve",
-   "line": "Public page, no account."
-  }
- ],
- "fit": [
-  [
-   "Colour",
-   "The site's ink and stone values, with Arc's neutral accent."
+  "title": "Seal web app: pick your components",
+  "library": "Arc",
+  "summary": "The plan is set: a front-end-only app on the site's stack (Next 16, React 19, pnpm) with seeded demo data, five screens, and Arc as the kit. For each piece, pick the Arc component you like best. The first one is the plan's pick. Pictures show Arc's own look, before the Seal style goes on.",
+  "screens": [
+    {
+      "name": "Onboarding",
+      "line": "Two steps, ending on the empty board."
+    },
+    {
+      "name": "Project board",
+      "line": "Six columns from Proposal sent to Paid."
+    },
+    {
+      "name": "Project detail",
+      "line": "Next step, funding checklist, activity."
+    },
+    {
+      "name": "New project",
+      "line": "Proposal form with a live client preview."
+    },
+    {
+      "name": "Client fund and approve",
+      "line": "Public page, no account."
+    }
   ],
-  [
-   "Corners",
-   "8px everywhere, in place of Arc's 18, 26 and 34px."
+  "fit": [
+    [
+      "Colour",
+      "The site's ink and stone values, with Arc's neutral accent."
+    ],
+    [
+      "Corners",
+      "8px everywhere, in place of Arc's 18, 26 and 34px."
+    ],
+    [
+      "Type",
+      "Clash Grotesk for headings, DM Sans for the rest, tabular figures on amounts."
+    ],
+    [
+      "Dark mode",
+      "The site's warm dark values."
+    ],
+    [
+      "No green",
+      "Arc's success colour is remapped to ink."
+    ]
   ],
-  [
-   "Type",
-   "Clash Grotesk for headings, DM Sans for the rest, tabular figures on amounts."
+  "sections": [
+    {
+      "screen": "App shell",
+      "line": "Around every screen: navigation, header and account.",
+      "slots": [
+        {
+          "id": "nav",
+          "label": "Navigation",
+          "use": "Projects, Payments, Settings",
+          "options": [
+            {
+              "name": "sidebar-rail",
+              "title": "Sidebar rail",
+              "docs": "https://uiarc.dev/components/blocks/sidebar-rail",
+              "pro": true,
+              "note": "Slim icon rail with labels on hover"
+            },
+            {
+              "name": "workspace-sidebar",
+              "title": "Workspace sidebar",
+              "docs": "https://uiarc.dev/components/blocks/workspace-sidebar",
+              "pro": true,
+              "note": "Full sidebar with workspace switcher"
+            },
+            {
+              "name": null,
+              "title": "Custom",
+              "note": "Arc's sidebars are Pro: built from free parts"
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "header",
+          "label": "Page header",
+          "use": "Title, breadcrumb and main action",
+          "options": [
+            {
+              "name": "page-header",
+              "title": "Page header",
+              "docs": "https://uiarc.dev/components/blocks/page-header",
+              "pro": false,
+              "note": ""
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "account",
+          "label": "Account menu",
+          "use": "Profile, settings, sign out",
+          "options": [
+            {
+              "name": "user-menu",
+              "title": "User menu",
+              "docs": "https://uiarc.dev/components/user-menu",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "team-switcher",
+              "title": "Team switcher",
+              "docs": "https://uiarc.dev/components/team-switcher",
+              "pro": true,
+              "note": "Account plus workspace switch"
+            }
+          ],
+          "default": 0
+        },
+        {
+          "id": "theme",
+          "label": "Theme switch",
+          "use": "Light and dark",
+          "options": [
+            {
+              "name": "theme-switch",
+              "title": "Theme switcher",
+              "docs": "https://uiarc.dev/components/theme-switch",
+              "pro": false,
+              "note": ""
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "toast",
+          "label": "Confirmations",
+          "use": "\"Proposal sent\", \"Payment released\"",
+          "options": [
+            {
+              "name": "toast",
+              "title": "Toast",
+              "docs": "https://uiarc.dev/components/toast",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "toast-stack",
+              "title": "Toast stack",
+              "docs": "https://uiarc.dev/components/toast-stack",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "undo-toast",
+              "title": "Undo toast",
+              "docs": "https://uiarc.dev/components/undo-toast",
+              "pro": true,
+              "note": "With an undo action"
+            }
+          ],
+          "default": 0
+        }
+      ]
+    },
+    {
+      "screen": "Project board",
+      "line": "Home: every project and where its money is.",
+      "slots": [
+        {
+          "id": "board",
+          "label": "Board",
+          "use": "Six columns from Proposal sent to Paid",
+          "options": [
+            {
+              "name": "kanban-board",
+              "title": "Kanban board",
+              "docs": "https://uiarc.dev/components/screens/kanban-board",
+              "pro": true,
+              "note": "Drag cards between columns"
+            },
+            {
+              "name": "project-board",
+              "title": "Project board",
+              "docs": "https://uiarc.dev/components/screens/project-board",
+              "pro": true,
+              "note": "Projects screen with list and detail"
+            },
+            {
+              "name": null,
+              "title": "Custom",
+              "note": "Columns and drag-and-drop built from free parts"
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "totals",
+          "label": "Totals",
+          "use": "Held, released and fees above the board",
+          "options": [
+            {
+              "name": "metric-card",
+              "title": "Metric card",
+              "docs": "https://uiarc.dev/components/metric-card",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "metric-ticker",
+              "title": "Metric ticker",
+              "docs": "https://uiarc.dev/components/metric-ticker",
+              "pro": true,
+              "note": "Rolling live number"
+            },
+            {
+              "name": "stats-band",
+              "title": "Stats band",
+              "docs": "https://uiarc.dev/components/blocks/stats-band",
+              "pro": false,
+              "note": "A row of figures"
+            }
+          ],
+          "default": 0
+        },
+        {
+          "id": "view",
+          "label": "Board / List switch",
+          "use": "",
+          "options": [
+            {
+              "name": "segmented-control",
+              "title": "Segmented control",
+              "docs": "https://uiarc.dev/components/segmented-control",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "toggle-group",
+              "title": "Toggle group",
+              "docs": "https://uiarc.dev/components/toggle-group",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "tabs",
+              "title": "Tabs",
+              "docs": "https://uiarc.dev/components/tabs",
+              "pro": false,
+              "note": ""
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "move",
+          "label": "Card actions",
+          "use": "\"Move to\", \"Send reminder\"",
+          "options": [
+            {
+              "name": "dropdown-menu",
+              "title": "Dropdown menu",
+              "docs": "https://uiarc.dev/components/dropdown-menu",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "context-menu",
+              "title": "Context menu",
+              "docs": "https://uiarc.dev/components/context-menu",
+              "pro": false,
+              "note": "Right-click on the card"
+            },
+            {
+              "name": "split-button",
+              "title": "Split button",
+              "docs": "https://uiarc.dev/components/split-button",
+              "pro": false,
+              "note": "Main action plus a menu"
+            }
+          ],
+          "default": 0
+        },
+        {
+          "id": "empty",
+          "label": "Empty board",
+          "use": "The first screen after onboarding",
+          "options": [
+            {
+              "name": "empty-state",
+              "title": "Empty state",
+              "docs": "https://uiarc.dev/components/empty-state",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "empty-states",
+              "title": "Empty states",
+              "docs": "https://uiarc.dev/components/blocks/empty-states",
+              "pro": false,
+              "note": "Set of ready-made empty screens"
+            },
+            {
+              "name": "onboarding-illustration",
+              "title": "Onboarding illustration",
+              "docs": "https://uiarc.dev/components/blocks/onboarding-illustration",
+              "pro": true,
+              "note": "With an illustration"
+            }
+          ],
+          "default": 0
+        },
+        {
+          "id": "loading",
+          "label": "Loading",
+          "use": "",
+          "options": [
+            {
+              "name": "skeleton",
+              "title": "Skeleton",
+              "docs": "https://uiarc.dev/components/skeleton",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "skeleton-morph",
+              "title": "Skeleton morph",
+              "docs": "https://uiarc.dev/components/skeleton-morph",
+              "pro": true,
+              "note": "Skeleton that morphs into the content"
+            }
+          ],
+          "default": 0,
+          "single": true
+        }
+      ],
+      "custom": [
+        [
+          "Funding-state chip",
+          "a badge with an icon and a label, no green"
+        ]
+      ]
+    },
+    {
+      "screen": "Project detail",
+      "line": "One project: what happens next and what's paid.",
+      "slots": [
+        {
+          "id": "next",
+          "label": "Next-step banner",
+          "use": "\"Waiting for the client to fund\"",
+          "options": [
+            {
+              "name": "alert",
+              "title": "Alert",
+              "docs": "https://uiarc.dev/components/alert",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "announcement-bar",
+              "title": "Announcement bar",
+              "docs": "https://uiarc.dev/components/announcement-bar",
+              "pro": false,
+              "note": ""
+            }
+          ],
+          "default": 0
+        },
+        {
+          "id": "check",
+          "label": "Funding checklist",
+          "use": "Proposal sent, funded, delivered, approved",
+          "options": [
+            {
+              "name": "onboarding-checklist",
+              "title": "Onboarding checklist",
+              "docs": "https://uiarc.dev/components/onboarding-checklist",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "stepper",
+              "title": "Stepper",
+              "docs": "https://uiarc.dev/components/stepper",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "progress",
+              "title": "Progress",
+              "docs": "https://uiarc.dev/components/progress",
+              "pro": false,
+              "note": ""
+            }
+          ],
+          "default": 0
+        },
+        {
+          "id": "activity",
+          "label": "Activity",
+          "use": "Who did what, and when",
+          "options": [
+            {
+              "name": "timeline",
+              "title": "Timeline",
+              "docs": "https://uiarc.dev/components/timeline",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "activity-feed",
+              "title": "Activity feed",
+              "docs": "https://uiarc.dev/components/blocks/activity-feed",
+              "pro": true,
+              "note": "Richer feed with filters"
+            },
+            {
+              "name": "comment-thread",
+              "title": "Comment thread",
+              "docs": "https://uiarc.dev/components/comment-thread",
+              "pro": false,
+              "note": "Conversation with the client"
+            }
+          ],
+          "default": 0
+        },
+        {
+          "id": "sections",
+          "label": "Sections",
+          "use": "Overview, Files, Payments",
+          "options": [
+            {
+              "name": "tabs",
+              "title": "Tabs",
+              "docs": "https://uiarc.dev/components/tabs",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "segmented-control",
+              "title": "Segmented control",
+              "docs": "https://uiarc.dev/components/segmented-control",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "accordion",
+              "title": "Accordion",
+              "docs": "https://uiarc.dev/components/accordion",
+              "pro": false,
+              "note": ""
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "release",
+          "label": "Confirm release",
+          "use": "Before money moves",
+          "options": [
+            {
+              "name": "dialog",
+              "title": "Dialog",
+              "docs": "https://uiarc.dev/components/dialog",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "confirm-popover",
+              "title": "Confirm popover",
+              "docs": "https://uiarc.dev/components/confirm-popover",
+              "pro": true,
+              "note": "Small popover next to the button"
+            },
+            {
+              "name": "hold-to-confirm",
+              "title": "Hold to confirm",
+              "docs": "https://uiarc.dev/components/hold-to-confirm",
+              "pro": false,
+              "note": "Hold the button to confirm"
+            }
+          ],
+          "default": 0,
+          "single": true
+        }
+      ],
+      "custom": [
+        [
+          "Payment summary",
+          "a layout specific to escrow"
+        ]
+      ]
+    },
+    {
+      "screen": "New project",
+      "line": "The proposal form, with a live preview of what the client sees.",
+      "slots": [
+        {
+          "id": "amount",
+          "label": "Amount",
+          "use": "What the client pays into Seal",
+          "options": [
+            {
+              "name": "money-input",
+              "title": "Money input",
+              "docs": "https://uiarc.dev/components/money-input",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "number-field",
+              "title": "Number field",
+              "docs": "https://uiarc.dev/components/number-field",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "scrub-input",
+              "title": "Scrub input",
+              "docs": "https://uiarc.dev/components/scrub-input",
+              "pro": false,
+              "note": "Drag to change the number"
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "client",
+          "label": "Client",
+          "use": "Pick or add a client",
+          "options": [
+            {
+              "name": "combobox",
+              "title": "Combobox",
+              "docs": "https://uiarc.dev/components/combobox",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "select",
+              "title": "Select",
+              "docs": "https://uiarc.dev/components/select",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "search-field",
+              "title": "Search field",
+              "docs": "https://uiarc.dev/components/search-field",
+              "pro": false,
+              "note": ""
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "date",
+          "label": "Due date",
+          "use": "",
+          "options": [
+            {
+              "name": "date-picker",
+              "title": "Date picker",
+              "docs": "https://uiarc.dev/components/date-picker",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "date-range-picker",
+              "title": "Date range picker",
+              "docs": "https://uiarc.dev/components/date-range-picker",
+              "pro": false,
+              "note": "Start and end dates"
+            },
+            {
+              "name": "calendar",
+              "title": "Calendar",
+              "docs": "https://uiarc.dev/components/calendar",
+              "pro": false,
+              "note": "Always-open calendar"
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "flow",
+          "label": "Form flow",
+          "use": "",
+          "options": [
+            {
+              "name": "stepper",
+              "title": "Stepper",
+              "docs": "https://uiarc.dev/components/stepper",
+              "pro": false,
+              "note": "One section at a time"
+            },
+            {
+              "name": "multi-step-form",
+              "title": "Multi-step form",
+              "docs": "https://uiarc.dev/components/blocks/multi-step-form",
+              "pro": true,
+              "note": "Ready-made multi-step form"
+            },
+            {
+              "name": null,
+              "title": "Custom",
+              "note": "One long form with section headings"
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "scope",
+          "label": "Scope of work",
+          "use": "What's included",
+          "options": [
+            {
+              "name": "textarea",
+              "title": "Textarea",
+              "docs": "https://uiarc.dev/components/textarea",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "rich-text-editor",
+              "title": "Rich text editor",
+              "docs": "https://uiarc.dev/components/rich-text-editor",
+              "pro": false,
+              "note": "Bold, lists, links"
+            }
+          ],
+          "default": 0,
+          "single": true
+        }
+      ],
+      "custom": [
+        [
+          "Live client preview",
+          "no Arc equivalent"
+        ]
+      ]
+    },
+    {
+      "screen": "Client fund and approve",
+      "line": "The client's public page: fund, then approve and release.",
+      "slots": [
+        {
+          "id": "approve",
+          "label": "Approve and release",
+          "use": "The one action that moves the money",
+          "options": [
+            {
+              "name": "hold-to-confirm",
+              "title": "Hold to confirm",
+              "docs": "https://uiarc.dev/components/hold-to-confirm",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "slide-to-confirm",
+              "title": "Slide to confirm",
+              "docs": "https://uiarc.dev/components/slide-to-confirm",
+              "pro": true,
+              "note": "Slide to release, like a phone"
+            },
+            {
+              "name": "confirm-morph",
+              "title": "Confirm morph",
+              "docs": "https://uiarc.dev/components/confirm-morph",
+              "pro": false,
+              "note": "Button that turns into a confirmation"
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "pay",
+          "label": "Payment summary",
+          "use": "What the client is paying",
+          "options": [
+            {
+              "name": "card",
+              "title": "Card",
+              "docs": "https://uiarc.dev/components/card",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "checkout-summary",
+              "title": "Checkout summary",
+              "docs": "https://uiarc.dev/components/blocks/checkout-summary",
+              "pro": true,
+              "note": "Full checkout summary block"
+            },
+            {
+              "name": "wallet-card",
+              "title": "Wallet card",
+              "docs": "https://uiarc.dev/components/blocks/wallet-card",
+              "pro": true,
+              "note": "Card-style wallet"
+            }
+          ],
+          "default": 0,
+          "single": true
+        }
+      ],
+      "custom": [
+        [
+          "Page layout and \"what's protected\"",
+          "a public page, no app shell"
+        ]
+      ]
+    },
+    {
+      "screen": "Onboarding",
+      "line": "Two steps, ending on the empty board.",
+      "slots": [
+        {
+          "id": "steps",
+          "label": "Steps",
+          "use": "",
+          "options": [
+            {
+              "name": "stepper",
+              "title": "Stepper",
+              "docs": "https://uiarc.dev/components/stepper",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "onboarding-survey",
+              "title": "Onboarding survey",
+              "docs": "https://uiarc.dev/components/blocks/onboarding-survey",
+              "pro": true,
+              "note": "Ready-made onboarding survey"
+            },
+            {
+              "name": "multi-step-form",
+              "title": "Multi-step form",
+              "docs": "https://uiarc.dev/components/blocks/multi-step-form",
+              "pro": true,
+              "note": ""
+            }
+          ],
+          "default": 0,
+          "single": true
+        },
+        {
+          "id": "work",
+          "label": "Type of work",
+          "use": "Design, development, writing…",
+          "options": [
+            {
+              "name": "radio-cards",
+              "title": "Radio cards",
+              "docs": "https://uiarc.dev/components/radio-cards",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "chip-group",
+              "title": "Chip group",
+              "docs": "https://uiarc.dev/components/chip-group",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "toggle-group",
+              "title": "Toggle group",
+              "docs": "https://uiarc.dev/components/toggle-group",
+              "pro": false,
+              "note": ""
+            }
+          ],
+          "default": 0
+        }
+      ]
+    },
+    {
+      "screen": "Success screens",
+      "line": "After funding and after release.",
+      "slots": [
+        {
+          "id": "count",
+          "label": "Amount",
+          "use": "The money released, counting up",
+          "options": [
+            {
+              "name": "animated-counter",
+              "title": "Animated counter",
+              "docs": "https://uiarc.dev/components/animated-counter",
+              "pro": false,
+              "note": ""
+            },
+            {
+              "name": "slot-text",
+              "title": "Slot text",
+              "docs": "https://uiarc.dev/components/slot-text",
+              "pro": false,
+              "note": "Slot-machine digits"
+            },
+            {
+              "name": "metric-card",
+              "title": "Metric card",
+              "docs": "https://uiarc.dev/components/metric-card",
+              "pro": false,
+              "note": ""
+            }
+          ],
+          "default": 0
+        }
+      ],
+      "custom": [
+        [
+          "Layout with a 3D sticker",
+          "uses the site's 3D objects"
+        ]
+      ]
+    }
   ],
-  [
-   "Dark mode",
-   "The site's warm dark values."
+  "decisions": [
+    {
+      "id": "install",
+      "question": "How should Arc be installed?",
+      "options": [
+        "With the shadcn CLI, only as Arc's installer",
+        "By copying each component by hand"
+      ],
+      "default": 0
+    },
+    {
+      "id": "states",
+      "question": "How do funding states show without green?",
+      "options": [
+        "Icon and label in neutrals, \"Held\" as the one filled ink chip",
+        "Illustration blue #4A90E2 for \"Held\""
+      ],
+      "default": 0
+    }
   ],
-  [
-   "No green",
-   "Arc's success colour is remapped to ink."
-  ]
- ],
- "sections": [
-  {
-   "screen": "App shell",
-   "line": "Around every screen: navigation, header and account.",
-   "slots": [
-    {
-     "id": "nav",
-     "label": "Navigation",
-     "use": "Projects, Payments, Settings",
-     "options": [
-      {
-       "name": "sidebar-rail",
-       "title": "Sidebar rail",
-       "docs": "https://uiarc.dev/components/blocks/sidebar-rail",
-       "pro": true,
-       "note": "Slim icon rail with labels on hover"
-      },
-      {
-       "name": "workspace-sidebar",
-       "title": "Workspace sidebar",
-       "docs": "https://uiarc.dev/components/blocks/workspace-sidebar",
-       "pro": true,
-       "note": "Full sidebar with workspace switcher"
-      },
-      {
-       "name": null,
-       "title": "Custom",
-       "note": "Arc's sidebars are Pro: built from free parts"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "header",
-     "label": "Page header",
-     "use": "Title, breadcrumb and main action",
-     "options": [
-      {
-       "name": "page-header",
-       "title": "Page header",
-       "docs": "https://uiarc.dev/components/blocks/page-header",
-       "pro": false,
-       "note": ""
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "account",
-     "label": "Account menu",
-     "use": "Profile, settings, sign out",
-     "options": [
-      {
-       "name": "user-menu",
-       "title": "User menu",
-       "docs": "https://uiarc.dev/components/user-menu",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "team-switcher",
-       "title": "Team switcher",
-       "docs": "https://uiarc.dev/components/team-switcher",
-       "pro": true,
-       "note": "Account plus workspace switch"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "theme",
-     "label": "Theme switch",
-     "use": "Light and dark",
-     "options": [
-      {
-       "name": "theme-switch",
-       "title": "Theme switcher",
-       "docs": "https://uiarc.dev/components/theme-switch",
-       "pro": false,
-       "note": ""
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "toast",
-     "label": "Confirmations",
-     "use": "\"Proposal sent\", \"Payment released\"",
-     "options": [
-      {
-       "name": "toast",
-       "title": "Toast",
-       "docs": "https://uiarc.dev/components/toast",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "toast-stack",
-       "title": "Toast stack",
-       "docs": "https://uiarc.dev/components/toast-stack",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "undo-toast",
-       "title": "Undo toast",
-       "docs": "https://uiarc.dev/components/undo-toast",
-       "pro": true,
-       "note": "With an undo action"
-      }
-     ],
-     "default": 0
-    }
-   ]
-  },
-  {
-   "screen": "Project board",
-   "line": "Home: every project and where its money is.",
-   "slots": [
-    {
-     "id": "board",
-     "label": "Board",
-     "use": "Six columns from Proposal sent to Paid",
-     "options": [
-      {
-       "name": "kanban-board",
-       "title": "Kanban board",
-       "docs": "https://uiarc.dev/components/screens/kanban-board",
-       "pro": true,
-       "note": "Drag cards between columns"
-      },
-      {
-       "name": "project-board",
-       "title": "Project board",
-       "docs": "https://uiarc.dev/components/screens/project-board",
-       "pro": true,
-       "note": "Projects screen with list and detail"
-      },
-      {
-       "name": null,
-       "title": "Custom",
-       "note": "Columns and drag-and-drop built from free parts"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "totals",
-     "label": "Totals",
-     "use": "Held, released and fees above the board",
-     "options": [
-      {
-       "name": "metric-card",
-       "title": "Metric card",
-       "docs": "https://uiarc.dev/components/metric-card",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "metric-ticker",
-       "title": "Metric ticker",
-       "docs": "https://uiarc.dev/components/metric-ticker",
-       "pro": true,
-       "note": "Rolling live number"
-      },
-      {
-       "name": "stats-band",
-       "title": "Stats band",
-       "docs": "https://uiarc.dev/components/blocks/stats-band",
-       "pro": false,
-       "note": "A row of figures"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "view",
-     "label": "Board / List switch",
-     "use": "",
-     "options": [
-      {
-       "name": "segmented-control",
-       "title": "Segmented control",
-       "docs": "https://uiarc.dev/components/segmented-control",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "toggle-group",
-       "title": "Toggle group",
-       "docs": "https://uiarc.dev/components/toggle-group",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "tabs",
-       "title": "Tabs",
-       "docs": "https://uiarc.dev/components/tabs",
-       "pro": false,
-       "note": ""
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "move",
-     "label": "Card actions",
-     "use": "\"Move to\", \"Send reminder\"",
-     "options": [
-      {
-       "name": "dropdown-menu",
-       "title": "Dropdown menu",
-       "docs": "https://uiarc.dev/components/dropdown-menu",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "context-menu",
-       "title": "Context menu",
-       "docs": "https://uiarc.dev/components/context-menu",
-       "pro": false,
-       "note": "Right-click on the card"
-      },
-      {
-       "name": "split-button",
-       "title": "Split button",
-       "docs": "https://uiarc.dev/components/split-button",
-       "pro": false,
-       "note": "Main action plus a menu"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "empty",
-     "label": "Empty board",
-     "use": "The first screen after onboarding",
-     "options": [
-      {
-       "name": "empty-state",
-       "title": "Empty state",
-       "docs": "https://uiarc.dev/components/empty-state",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "empty-states",
-       "title": "Empty states",
-       "docs": "https://uiarc.dev/components/blocks/empty-states",
-       "pro": false,
-       "note": "Set of ready-made empty screens"
-      },
-      {
-       "name": "onboarding-illustration",
-       "title": "Onboarding illustration",
-       "docs": "https://uiarc.dev/components/blocks/onboarding-illustration",
-       "pro": true,
-       "note": "With an illustration"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "loading",
-     "label": "Loading",
-     "use": "",
-     "options": [
-      {
-       "name": "skeleton",
-       "title": "Skeleton",
-       "docs": "https://uiarc.dev/components/skeleton",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "skeleton-morph",
-       "title": "Skeleton morph",
-       "docs": "https://uiarc.dev/components/skeleton-morph",
-       "pro": true,
-       "note": "Skeleton that morphs into the content"
-      }
-     ],
-     "default": 0
-    }
-   ],
-   "custom": [
-    [
-     "Funding-state chip",
-     "a badge with an icon and a label, no green"
-    ]
-   ]
-  },
-  {
-   "screen": "Project detail",
-   "line": "One project: what happens next and what's paid.",
-   "slots": [
-    {
-     "id": "next",
-     "label": "Next-step banner",
-     "use": "\"Waiting for the client to fund\"",
-     "options": [
-      {
-       "name": "alert",
-       "title": "Alert",
-       "docs": "https://uiarc.dev/components/alert",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "announcement-bar",
-       "title": "Announcement bar",
-       "docs": "https://uiarc.dev/components/announcement-bar",
-       "pro": false,
-       "note": ""
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "check",
-     "label": "Funding checklist",
-     "use": "Proposal sent, funded, delivered, approved",
-     "options": [
-      {
-       "name": "onboarding-checklist",
-       "title": "Onboarding checklist",
-       "docs": "https://uiarc.dev/components/onboarding-checklist",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "stepper",
-       "title": "Stepper",
-       "docs": "https://uiarc.dev/components/stepper",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "progress",
-       "title": "Progress",
-       "docs": "https://uiarc.dev/components/progress",
-       "pro": false,
-       "note": ""
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "activity",
-     "label": "Activity",
-     "use": "Who did what, and when",
-     "options": [
-      {
-       "name": "timeline",
-       "title": "Timeline",
-       "docs": "https://uiarc.dev/components/timeline",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "activity-feed",
-       "title": "Activity feed",
-       "docs": "https://uiarc.dev/components/blocks/activity-feed",
-       "pro": true,
-       "note": "Richer feed with filters"
-      },
-      {
-       "name": "comment-thread",
-       "title": "Comment thread",
-       "docs": "https://uiarc.dev/components/comment-thread",
-       "pro": false,
-       "note": "Conversation with the client"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "sections",
-     "label": "Sections",
-     "use": "Overview, Files, Payments",
-     "options": [
-      {
-       "name": "tabs",
-       "title": "Tabs",
-       "docs": "https://uiarc.dev/components/tabs",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "segmented-control",
-       "title": "Segmented control",
-       "docs": "https://uiarc.dev/components/segmented-control",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "accordion",
-       "title": "Accordion",
-       "docs": "https://uiarc.dev/components/accordion",
-       "pro": false,
-       "note": ""
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "release",
-     "label": "Confirm release",
-     "use": "Before money moves",
-     "options": [
-      {
-       "name": "dialog",
-       "title": "Dialog",
-       "docs": "https://uiarc.dev/components/dialog",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "confirm-popover",
-       "title": "Confirm popover",
-       "docs": "https://uiarc.dev/components/confirm-popover",
-       "pro": true,
-       "note": "Small popover next to the button"
-      },
-      {
-       "name": "hold-to-confirm",
-       "title": "Hold to confirm",
-       "docs": "https://uiarc.dev/components/hold-to-confirm",
-       "pro": false,
-       "note": "Hold the button to confirm"
-      }
-     ],
-     "default": 0
-    }
-   ],
-   "custom": [
-    [
-     "Payment summary",
-     "a layout specific to escrow"
-    ]
-   ]
-  },
-  {
-   "screen": "New project",
-   "line": "The proposal form, with a live preview of what the client sees.",
-   "slots": [
-    {
-     "id": "amount",
-     "label": "Amount",
-     "use": "What the client pays into Seal",
-     "options": [
-      {
-       "name": "money-input",
-       "title": "Money input",
-       "docs": "https://uiarc.dev/components/money-input",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "number-field",
-       "title": "Number field",
-       "docs": "https://uiarc.dev/components/number-field",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "scrub-input",
-       "title": "Scrub input",
-       "docs": "https://uiarc.dev/components/scrub-input",
-       "pro": false,
-       "note": "Drag to change the number"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "client",
-     "label": "Client",
-     "use": "Pick or add a client",
-     "options": [
-      {
-       "name": "combobox",
-       "title": "Combobox",
-       "docs": "https://uiarc.dev/components/combobox",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "select",
-       "title": "Select",
-       "docs": "https://uiarc.dev/components/select",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "search-field",
-       "title": "Search field",
-       "docs": "https://uiarc.dev/components/search-field",
-       "pro": false,
-       "note": ""
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "date",
-     "label": "Due date",
-     "use": "",
-     "options": [
-      {
-       "name": "date-picker",
-       "title": "Date picker",
-       "docs": "https://uiarc.dev/components/date-picker",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "date-range-picker",
-       "title": "Date range picker",
-       "docs": "https://uiarc.dev/components/date-range-picker",
-       "pro": false,
-       "note": "Start and end dates"
-      },
-      {
-       "name": "calendar",
-       "title": "Calendar",
-       "docs": "https://uiarc.dev/components/calendar",
-       "pro": false,
-       "note": "Always-open calendar"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "flow",
-     "label": "Form flow",
-     "use": "",
-     "options": [
-      {
-       "name": "stepper",
-       "title": "Stepper",
-       "docs": "https://uiarc.dev/components/stepper",
-       "pro": false,
-       "note": "One section at a time"
-      },
-      {
-       "name": "multi-step-form",
-       "title": "Multi-step form",
-       "docs": "https://uiarc.dev/components/blocks/multi-step-form",
-       "pro": true,
-       "note": "Ready-made multi-step form"
-      },
-      {
-       "name": null,
-       "title": "Custom",
-       "note": "One long form with section headings"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "scope",
-     "label": "Scope of work",
-     "use": "What's included",
-     "options": [
-      {
-       "name": "textarea",
-       "title": "Textarea",
-       "docs": "https://uiarc.dev/components/textarea",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "rich-text-editor",
-       "title": "Rich text editor",
-       "docs": "https://uiarc.dev/components/rich-text-editor",
-       "pro": false,
-       "note": "Bold, lists, links"
-      }
-     ],
-     "default": 0
-    }
-   ],
-   "custom": [
-    [
-     "Live client preview",
-     "no Arc equivalent"
-    ]
-   ]
-  },
-  {
-   "screen": "Client fund and approve",
-   "line": "The client's public page: fund, then approve and release.",
-   "slots": [
-    {
-     "id": "approve",
-     "label": "Approve and release",
-     "use": "The one action that moves the money",
-     "options": [
-      {
-       "name": "hold-to-confirm",
-       "title": "Hold to confirm",
-       "docs": "https://uiarc.dev/components/hold-to-confirm",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "slide-to-confirm",
-       "title": "Slide to confirm",
-       "docs": "https://uiarc.dev/components/slide-to-confirm",
-       "pro": true,
-       "note": "Slide to release, like a phone"
-      },
-      {
-       "name": "confirm-morph",
-       "title": "Confirm morph",
-       "docs": "https://uiarc.dev/components/confirm-morph",
-       "pro": false,
-       "note": "Button that turns into a confirmation"
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "pay",
-     "label": "Payment summary",
-     "use": "What the client is paying",
-     "options": [
-      {
-       "name": "card",
-       "title": "Card",
-       "docs": "https://uiarc.dev/components/card",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "checkout-summary",
-       "title": "Checkout summary",
-       "docs": "https://uiarc.dev/components/blocks/checkout-summary",
-       "pro": true,
-       "note": "Full checkout summary block"
-      },
-      {
-       "name": "wallet-card",
-       "title": "Wallet card",
-       "docs": "https://uiarc.dev/components/blocks/wallet-card",
-       "pro": true,
-       "note": "Card-style wallet"
-      }
-     ],
-     "default": 0
-    }
-   ],
-   "custom": [
-    [
-     "Page layout and \"what's protected\"",
-     "a public page, no app shell"
-    ]
-   ]
-  },
-  {
-   "screen": "Onboarding",
-   "line": "Two steps, ending on the empty board.",
-   "slots": [
-    {
-     "id": "steps",
-     "label": "Steps",
-     "use": "",
-     "options": [
-      {
-       "name": "stepper",
-       "title": "Stepper",
-       "docs": "https://uiarc.dev/components/stepper",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "onboarding-survey",
-       "title": "Onboarding survey",
-       "docs": "https://uiarc.dev/components/blocks/onboarding-survey",
-       "pro": true,
-       "note": "Ready-made onboarding survey"
-      },
-      {
-       "name": "multi-step-form",
-       "title": "Multi-step form",
-       "docs": "https://uiarc.dev/components/blocks/multi-step-form",
-       "pro": true,
-       "note": ""
-      }
-     ],
-     "default": 0
-    },
-    {
-     "id": "work",
-     "label": "Type of work",
-     "use": "Design, development, writing…",
-     "options": [
-      {
-       "name": "radio-cards",
-       "title": "Radio cards",
-       "docs": "https://uiarc.dev/components/radio-cards",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "chip-group",
-       "title": "Chip group",
-       "docs": "https://uiarc.dev/components/chip-group",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "toggle-group",
-       "title": "Toggle group",
-       "docs": "https://uiarc.dev/components/toggle-group",
-       "pro": false,
-       "note": ""
-      }
-     ],
-     "default": 0
-    }
-   ]
-  },
-  {
-   "screen": "Success screens",
-   "line": "After funding and after release.",
-   "slots": [
-    {
-     "id": "count",
-     "label": "Amount",
-     "use": "The money released, counting up",
-     "options": [
-      {
-       "name": "animated-counter",
-       "title": "Animated counter",
-       "docs": "https://uiarc.dev/components/animated-counter",
-       "pro": false,
-       "note": ""
-      },
-      {
-       "name": "slot-text",
-       "title": "Slot text",
-       "docs": "https://uiarc.dev/components/slot-text",
-       "pro": false,
-       "note": "Slot-machine digits"
-      },
-      {
-       "name": "metric-card",
-       "title": "Metric card",
-       "docs": "https://uiarc.dev/components/metric-card",
-       "pro": false,
-       "note": ""
-      }
-     ],
-     "default": 0
-    }
-   ],
-   "custom": [
-    [
-     "Layout with a 3D sticker",
-     "uses the site's 3D objects"
-    ]
-   ]
-  }
- ],
- "decisions": [
-  {
-   "id": "install",
-   "question": "How should Arc be installed?",
-   "options": [
-    "With the shadcn CLI, only as Arc's installer",
-    "By copying each component by hand"
-   ],
-   "default": 0
-  },
-  {
-   "id": "states",
-   "question": "How do funding states show without green?",
-   "options": [
-    "Icon and label in neutrals, \"Held\" as the one filled ink chip",
-    "Illustration blue #4A90E2 for \"Held\""
-   ],
-   "default": 0
-  }
- ],
- "promptIntro": "Build the Seal web app following the plan we agreed on, with these Arc components:",
- "promptOutro": "Use these exact components (Arc Pro is available), map them to the Seal style as planned, keep everything else from the plan, and start the build."
+  "promptIntro": "Build the Seal web app following the plan we agreed on, with these Arc components:",
+  "promptOutro": "Use these exact components (Arc Pro is available), map them to the Seal style as planned, keep everything else from the plan, and start the build."
 }

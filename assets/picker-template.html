@@ -65,7 +65,6 @@ details.fit[open] summary::after{content:" -"}
 .tick{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1.5px solid #cfcfcf;background:#fff;display:grid;place-items:center}
 .opt[aria-checked=true] .tick{background:#111;border-color:#111}
 .tick::before{content:"";position:absolute;inset:-10px}
-.opt[aria-checked=false]:hover .tick::after{content:"+";font-size:18px;line-height:1;color:#111}
 .opt[aria-checked=false]:hover .tick{border-color:#111}
 .opt[aria-checked=true] .tick::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 .customs{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
@@ -100,7 +99,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 <header class="wrap top">
   <h1 id="title"></h1>
   <p class="lede" id="summary"></p>
-  <p class="lede" style="color:var(--mute)">The plan's pick is already selected. Click a card to add it, click a selected card to remove it. You can keep more than one per slot.</p>
+  <p class="lede" style="color:var(--mute)">The plan's pick is already selected. Click a card to add it, click a selected card to remove it. Slots marked "Pick one" keep a single choice.</p>
   <div class="screens" id="screens"></div>
   <details class="fit" id="fitbox"><summary id="fitsum"></summary><dl class="fitlist" id="fit"></dl></details>
 </header>
@@ -151,7 +150,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
       ${s.line ? `<p class="line">${esc(s.line)}</p>` : ""}
       ${s.slots.map(sl => `
         <div class="slot">
-          <header><h3>${esc(sl.label)}</h3>${sl.use ? `<p>${esc(sl.use)}</p>` : ""}</header>
+          <header><h3>${esc(sl.label)}</h3>${sl.use || sl.single ? `<p>${esc(sl.use || "")}${sl.single ? `${sl.use ? " · " : ""}Pick one` : ""}</p>` : ""}</header>
           <div class="opts" role="group" aria-label="${esc(sl.label)}">${sl.options.map((o, i) => optCard(sl, o, i)).join("")}</div>
         </div>`).join("")}
       ${(s.custom || []).length ? `<div class="customs">${s.custom.map(([n, w]) => `<div><b>${esc(n)}</b> <span>custom: ${esc(w)}</span></div>`).join("")}</div>` : ""}
@@ -184,7 +183,8 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
     if (o) {
       const s = o.dataset.slot, i = +o.dataset.i, cur = pick[s];
       const isCustom = !slots[s].options[i].name;
-      if (cur.includes(i)) { if (cur.length > 1) pick[s] = cur.filter(x => x !== i); }
+      if (slots[s].single) pick[s] = [i];
+      else if (cur.includes(i)) { if (cur.length > 1) pick[s] = cur.filter(x => x !== i); }
       else pick[s] = isCustom ? [i] : cur.filter(x => slots[s].options[x].name).concat(i).sort((a, b) => a - b);
       render(); return;
     }
