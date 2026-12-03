@@ -1,79 +1,65 @@
 ---
 name: build-plan
-description: Right before building a web app (a product with screens, not a landing page), turn everything the project has (brief, research, strategy, style guide, wireframes, the chosen component library) into one visual build plan the user can read in two minutes and approve - what gets built, screen by screen which library components are used and what is custom and why, how the style guide maps onto the library, demo data, images, what's left out of version 1, and the few decisions only the user can make. Use when the user says to plan the build, "plan first", "what's the plan", or is about to start building a web app from a Stage export or a set of project docs. For landing pages and marketing sites, use landing-directions instead.
+description: Once a web app's build plan is written (a product with screens, not a landing page), turn it into a visual component picker - every component slot of the plan shown with real pictures of up to 3 alternatives from the chosen component library, the plan's pick selected by default, a free-only filter, and a "Copy the build prompt" button. The user picks, copies the prompt, pastes it back in the chat, and the build starts. Works with any component library that has public docs pages (Arc, shadcn/ui, Aceternity, Origin UI, Magic UI, HeroUI, Mantine...). Use when the user says "visualize the plan", "show me the components", "let me pick the components", "build plan", or has just approved a plan for a web app. For landing pages and marketing sites, use landing-directions instead.
 ---
 
-# Build plan
+# Build plan: pick your components
 
 For web apps only (dashboards, tools, member areas: products with screens and states). For a landing page or marketing site, use landing-directions instead.
 
-Before writing any code, show the plan as one clean page. The user should see what will be built and how, and answer a few questions, before a single file changes. Build nothing until they say go.
+This runs **after** the plan is written. Don't re-plan and don't ask questions. Turn the plan into one page where the user sees every component the app will use, compares up to 3 alternatives for each, picks, and copies a prompt back into the chat.
 
-## 1. Read everything first
+Keep your to-do list to 4 steps: read the plan and the library, write the picker data, take the pictures, publish.
 
-- If the Stage MCP is connected, get the project's build brief (`get_build_brief`). Also read every file in the project folder: `AGENTS.md`, `project.md`, `skills.md`, research, strategy, moodboard, style guide, flows, wireframes, and the files in `assets/`.
-- **The component library.** If the docs name one (in `skills.md` or by the user), open its documentation before planning. Use its machine-readable docs first if it has them (`llms.txt`, a registry, an MCP server or an agent skill). Find out: its stack and styling system (Tailwind, CSS modules, CSS variables), how it installs, how its theme tokens work, **which components are free and which are paid**, and **the docs page address of each component** you plan to use (you need it for the pictures in step 3). This works with any library: Arc, Aceternity, shadcn/ui, Origin UI, Magic UI, HeroUI, Mantine or any other with public docs pages. If the user hasn't said whether they own the paid tier, plan with free parts and ask.
-- If the product already has a landing page or an earlier version, look at it so the app matches it.
-- If there's no brief, strategy or style guide, say so in one line and ask whether to continue. Don't invent requirements.
+## 1. Read the plan and the library
 
-## 2. Write the plan
+- **The plan.** It's in the chat, in a plan file (`plan.md`, `PLAN.md`, `.cursor/plans/`, `plan/`) or in the project docs. Use it as it is: screens, components, custom pieces, decisions. If there is no plan at all, say so in one line and stop.
+- **The library.** The one the plan names. Read its machine-readable docs first if it has them (`llms.txt`, a registry or catalog file, an MCP server), otherwise its components index page. You need, for each component: its name, its docs page address, and whether it's free or paid.
+- If the plan says the user owns the paid tier, paid parts are normal options. If it doesn't say, still show them, tagged Pro, and keep the plan's free pick as the default.
 
-Keep it short and concrete. Every line is a decision, not a description. Use the project's real names and words.
+## 2. Write the picker data
 
-1. **What we're building.** One or two sentences: what it is, where it lives, the stack, and what is real vs. demo (for example "front end only, seeded demo data, no real payments or sign-in"). Then the **screens**, numbered, each with one line on what it shows. Note the navigation in one line.
-2. **How the library fits the style guide.** How the styling goes in (for example "override the library's tokens, no second styling system"), then the mapping: colour, corners, type, dark mode, and any colour the style guide bans and what replaces it. Then the install route, and which parts are paid.
-3. **Component map.** One row per screen: the library components it uses, and the custom pieces with the reason each one is custom (no library equivalent, paid part, specific layout). This is the heart of the plan.
-4. **Demo data.** What gets seeded so every state is visible at least once (empty, in progress, waiting, error, success).
-5. **Images.** Which existing assets are reused where, and which new images are needed (and how they'll be made, for example drawn in Limora AI in the project's style). Prefer reusing.
-6. **Not in version 1.** One line listing what is deliberately left out.
-7. **Decisions for you.** At most 3 questions, numbered, each with the option you recommend and the alternative in one line. Only questions that change the build.
+Write `plan/picker.json` (see `references/picker-example.json` for a full real example). For each screen of the plan, list its **slots**: one slot per job a component does ("Totals", "Card actions", "Empty board").
 
-## 3. Take a picture of every component
+- **Option 1 is always the plan's pick** (`default: 0`).
+- Add **up to 2 alternatives from the same library** that do the same job differently (a dropdown menu vs a context menu vs a split button). Real alternatives only: if nothing else in the library fits, the slot has 1 option. Never pad with near-copies (three looks of the same switch).
+- If the plan builds something custom where the library has a part, the custom build is one option (`"name": null`, with the reason in `note`) and the library part is another.
+- Each option: `name` (the picture's file name, kebab-case), `title`, `docs` (the docs page address), `pro` (true for paid), `note` (one short line: what's different about this one).
+- Pieces that are custom with no library alternative go in the section's `custom` list as `[name, why]`.
+- `decisions`: the plan's open questions (at most 3), each with options and the recommended one as `default`.
+- `fit`: how the library maps to the project's style guide, as `[what, decision]` pairs (Colour, Corners, Type, Dark mode).
+- `promptIntro` and `promptOutro`: the first and last lines of the prompt the user will copy. Intro: "Build <project> following the plan we agreed on, with these <library> components:". Outro: "Use these exact components, map them to the <project> style as planned, keep everything else from the plan, and start the build."
 
-The user wants to see what the app will look like, not read component names. Capture the real component from its docs page:
+Use the project's real names and words. No lorem ipsum.
 
-1. Write a list, one line per component: a short name and its docs page address, for example `metric-card https://uiarc.dev/components/metric-card`. Include the paid blocks you'd use if the user has the paid tier, so they can see what they'd get.
-2. Run, from the project folder:
-   `node .claude/skills/build-plan/scripts/shoot_components.mjs plan/img --list plan/components.txt`
-   (use the skill's real folder if it's installed elsewhere). It opens each page in a headless browser, finds the live preview, frames the component, and saves `plan/img/<name>.png`. It prints `ok` or `failed` per component.
-3. If a component failed or the picture is wrong (empty, or the whole page), look at it, and retry with a more specific address (some docs put the preview on a separate page or an "example" anchor). If it still fails, keep the card without a picture; never use a made-up image.
-4. If no headless browser is available, the script says how to install one (`npx playwright install chromium-headless-shell`). Ask the user before installing.
+## 3. Take a picture of every option
 
-## 4. Design the artifact
+Write `plan/components.txt`, one line per option that has a `name`: `name docs-address`. Then run, from the project folder:
 
-Same calm look as a product page. Clear hierarchy, lots of white space, works on a phone.
+`node .claude/skills/build-plan/scripts/shoot_components.mjs plan/img --list plan/components.txt`
 
-- **Font:** Allo only, for everything. In the CSS write
-  `@font-face { font-family: "Allo"; src: url("ALLO_FONT_SRC") format("woff2"); font-weight: 100 900; }`
-  and leave `ALLO_FONT_SRC` exactly as is. Start the file with `<meta charset="utf-8">`.
-- **Colours:** white background, black text, greys for secondary text and thin lines. One accent only: soft blue panels (background `#eef3ff`, text `#1c3d7a`) for the "Decisions for you" block. Not the project's brand colours: this is a plan, not a design.
-- **Three text sizes:** one big (the page headline), one medium (section headlines), one body. Nothing under 15px. No uppercase labels, no eyebrows, no section numbers.
-- **Screens** are a row of simple cards: the screen's name and its one line. On a phone they stack.
-- **Component map** is the visual centre. For each screen, a block with the screen name, then a grid of cards (about 4 per row on desktop, 2 on a phone): each card is the component's picture on a light grey panel of fixed height (the picture contained, never cropped), and its name below, with what it's used for in brackets ("Dropdown menu (Move to)"). Custom pieces are cards with a dashed black outline, no picture, the reason in grey in the panel, and "custom" after the name. A short legend line above: "The real <library> components, before the project's style is applied. Dashed: built custom, and why."
-- **Paid parts**: when a screen could start from a paid block instead, show it below that screen's grid in a soft grey box, one larger card with a black "Pro" (or the tier's name) tag, introduced by one line: "With <library> Pro, this starts from <library>'s own block instead (decision 1)." 
-- **Token mapping** is a simple two-column list: what (Colour, Corners, Type, Dark mode) and the decision.
-- **Decisions for you** sit last, in the blue panel, numbered, each with "Recommended:" and the alternative.
-- Real names and copy from the project. No lorem ipsum, no file paths in the body text (component names are fine).
+(use the skill's real folder if it's installed elsewhere). It opens each docs page in a headless browser, finds the live preview, frames the component and saves `plan/img/<name>.png`. It prints `ok` or `failed` per line, and `(fallback ... check it)` when it had to guess.
 
-## 5. Build the artifact
+- Look at the fallbacks and failures. Retry with a more specific address (some docs put the demo on its own page or anchor). If it still fails, keep the option without a picture; never use a made-up image.
+- If no headless browser is available, the script says how to install one (`npx playwright install chromium-headless-shell`). Ask the user before installing.
 
-One HTML file, in this order: the headline ("The build plan for <project>") and the one-sentence scope, the screens, how the library fits, the component map, demo data, images, not in version 1, decisions for you.
+## 4. Build and publish
 
-- Save it as `plan/build-plan.html` in the project, and in the same command embed the font:
-  `python3 .claude/skills/build-plan/scripts/embed_font.py plan/build-plan.html`
-  (use the skill's real folder if it's installed elsewhere). This is part of saving the file, not a step of its own. Don't read the script, don't list the font in your plan or to-do list, and don't mention it to the user.
-- The pictures are referenced as `img/<name>.png`, next to the page in `plan/`.
-- If the Artifact tool is available, publish the page with its pictures (`index.html` plus the `img/` files) and give the user the link.
-- If it isn't, open it in the browser (`open plan/build-plan.html` on Mac).
+`python3 .claude/skills/build-plan/scripts/build_picker.py plan/picker.json plan/img plan/site`
 
-Keep your to-do list to 4 steps: read the project and the library, write the plan, take the component pictures, publish and present.
+It writes `plan/site/index.html` (design, font and behaviour already done, don't edit it) and `plan/site/img/`. It lists any option still missing a picture.
 
-## 6. Wait for go
+- If the Artifact tool is available, publish `plan/site/index.html` plus every file in `plan/site/img/` (served as `img/<file>`) and give the user the link.
+- If it isn't, open it: `open plan/site/index.html` on Mac.
 
-In the chat, give only: the link, then the decisions as a short numbered list (the same ones as in the artifact), then:
+The page shows each screen with its slots, the pictures side by side, the plan's pick marked "In the plan", Pro tags, a "Free only" filter, the decisions, and a bottom bar with "Copy the build prompt".
 
-"Answer these and say go, and I'll start the build."
+## 5. Hand it over
 
-Build nothing until the user answers. When they do, follow the plan; if something has to change during the build, say what and why in one line.
+In the chat, give only the link and this line:
+
+"Pick a component for each slot (the plan's choice is already selected), answer the decisions, then press Copy the build prompt and paste it here."
+
+Build nothing until the prompt comes back. When it does, build with exactly those components; if something has to change during the build, say what and why in one line.
 
 The Allo font is by Josh Puckett, under the SIL Open Font License (assets/OFL.txt).

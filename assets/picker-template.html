@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+/* VOICE  calm, a plan you finish by choosing
+   IDEA   a shop window of components: pick one per slot, take the prompt home
+   PICTURE real component pictures, side by side, one row per slot
+   COLOUR white, black, greys; soft blue only for the prompt bar and decisions
+   TYPE   Allo only, three sizes */
+@font-face{font-family:"Allo";src:url("ALLO_FONT_SRC") format("woff2");font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e6e6e6,#2a2a2a);--soft:light-dark(#f5f5f5,#1c1c1c);--blue-bg:light-dark(#eef3ff,#16223a);--blue:light-dark(#1c3d7a,#b9cdf5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Allo",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-weight:600;margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(24px,2.6vw,30px)}
+h3{font-size:18px}
+p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.top{padding-block:clamp(44px,6vw,88px) 28px}
+.lede{margin-top:16px;max-width:64ch;color:var(--mute);font-size:19px}
+.screens{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.screens span{padding:6px 12px;border-radius:999px;background:var(--soft);font-size:15px}
+details.fit{margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.fit summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none}
+details.fit summary::after{content:" +";color:var(--mute)}
+details.fit[open] summary::after{content:" -"}
+.fitlist{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 28px;padding-bottom:18px}
+.fitlist dt{font-weight:600}.fitlist dd{margin:0;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.bar a,.bar button{flex:none;text-decoration:none;font-size:15px;padding:8px 14px;border-radius:999px;color:var(--mute);background:none;border:0;cursor:pointer;min-height:40px}
+.bar a:hover,.bar a:focus-visible{background:var(--soft);color:var(--ink)}
+.bar .sep{flex:1}
+.bar button{border:1.5px solid var(--line)!important;color:var(--ink)!important}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)!important;border-color:var(--ink)!important}
+.screen{padding-block:clamp(36px,5vw,60px);border-top:1px solid var(--line)}
+.screen>h2{margin-bottom:6px}
+.screen>.line{color:var(--mute);margin-bottom:26px}
+.slot{padding-block:22px;border-top:1px solid var(--line)}
+.slot:first-of-type{border-top:0}
+.slot header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:14px}
+.slot header p{color:var(--mute);font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);padding:0;cursor:pointer;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--ink) 40%,var(--line))}
+.opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.opt[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.opt .pic{height:210px;background:#f6f6f6;display:flex;align-items:center;justify-content:center;padding:12px}
+.opt img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;display:block}
+.opt .none{color:#8a8a8a;font-size:15px;text-align:center;padding:16px;line-height:1.4}
+.opt.custom .pic{background:none;border-bottom:1.5px dashed var(--line)}
+.opt .cap{padding:12px 14px;display:grid;gap:3px}
+.opt .name{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:600}
+.opt .note{font-size:15px;color:var(--mute)}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.tag.pro{background:var(--ink);color:var(--bg)}
+.tag.plan{background:var(--blue-bg);color:var(--blue)}
+.tick{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1.5px solid #cfcfcf;background:#fff;display:grid;place-items:center}
+.opt[aria-checked=true] .tick{background:#111;border-color:#111}
+.opt[aria-checked=true] .tick::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.customs{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.customs div{border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.customs b{font-weight:600}.customs span{color:var(--mute)}
+.decide{background:var(--blue-bg);color:var(--blue);border-radius:16px;padding:clamp(22px,4vw,40px);margin-block:clamp(36px,5vw,60px)}
+.decide h2{color:var(--blue);margin-bottom:18px}
+.q{padding-block:14px;border-top:1px solid color-mix(in srgb,var(--blue) 20%,transparent)}
+.q:first-of-type{border-top:0}
+.q b{display:block;font-weight:600;margin-bottom:10px}
+.qopts{display:flex;flex-wrap:wrap;gap:8px}
+.qopts button{border:1.5px solid color-mix(in srgb,var(--blue) 35%,transparent);background:none;color:var(--blue);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:15px;min-height:40px;text-align:left}
+.qopts button[aria-checked=true]{background:var(--blue);color:var(--blue-bg);border-color:var(--blue)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dock p{flex:1;color:var(--mute);font-size:15px;min-width:200px}
+.dock p b{color:var(--ink);font-weight:600}
+.cta{border:0;border-radius:999px;background:var(--ink);color:var(--bg);padding:12px 22px;font-weight:600;cursor:pointer;min-height:46px}
+.cta.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog .in{padding:22px;display:grid;gap:14px}
+dialog textarea{width:100%;height:min(52vh,460px);font:15px/1.5 ui-monospace,Menlo,monospace;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);resize:vertical}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.hide{display:none!important}
+@media(max-width:900px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.opt .pic{height:190px}.fitlist{grid-template-columns:minmax(0,1fr);gap:2px}.fitlist dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1 id="title"></h1>
+  <p class="lede" id="summary"></p>
+  <div class="screens" id="screens"></div>
+  <details class="fit" id="fitbox"><summary id="fitsum"></summary><dl class="fitlist" id="fit"></dl></details>
+</header>
+<nav class="bar" aria-label="Screens"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<div class="dock"><div class="in"><p id="status"></p><button class="cta ghost" id="reset" type="button">Back to the plan's picks</button><button class="cta" id="copy" type="button">Copy the build prompt</button></div></div>
+<dialog id="dlg"><div class="in"><h3>Your build prompt</h3><p id="dlgmsg" style="color:var(--mute);font-size:15px"></p><textarea id="out" readonly></textarea><div class="row"><button class="cta ghost" id="close" type="button">Close</button><button class="cta" id="copy2" type="button">Copy</button></div></div></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+  const D = JSON.parse(document.getElementById("data").textContent);
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const KEY = "picker:" + D.title;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+  const pick = {}, dec = {};
+  let freeOnly = false;
+
+  document.title = D.title;
+  $("title").textContent = D.title;
+  $("summary").textContent = D.summary || "";
+  $("screens").innerHTML = (D.screens || []).map(s => `<span title="${esc(s.line)}">${esc(s.name)}</span>`).join("");
+  if (D.fit && D.fit.length) {
+    $("fitsum").textContent = `How ${D.library} fits the style guide`;
+    $("fit").innerHTML = D.fit.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  } else $("fitbox").classList.add("hide");
+
+  const hasPro = D.sections.some(s => s.slots.some(sl => sl.options.some(o => o.pro)));
+  $("nav").innerHTML = (hasPro ? `<button type="button" id="freeOnly" aria-pressed="false">Free only</button>` : "") +
+    D.sections.map((s, i) => `<a href="#s${i}">${esc(s.screen)}</a>`).join("") +
+    (D.decisions && D.decisions.length ? `<a href="#decisions">Decisions</a>` : "");
+
+  const optCard = (sl, o, i) => {
+    const custom = !o.name;
+    const pic = custom ? `<div class="none">${esc(o.note || "Built custom")}</div>`
+      : (o.image ? `<img src="${esc(o.image)}" alt="${esc(o.title)}, from ${esc(D.library)}'s docs">` : `<div class="none">No preview available</div>`);
+    return `<button type="button" role="radio" class="opt${custom ? " custom" : ""}${o.pro ? " is-pro" : ""}" data-slot="${esc(sl.id)}" data-i="${i}" aria-checked="false">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="pic">${pic}</div>
+      <div class="cap"><span class="name">${esc(o.title)}${o.pro ? ` <span class="tag pro">Pro</span>` : ""}${custom ? ` <span class="tag">custom</span>` : ""}${i === (sl.default || 0) ? ` <span class="tag plan">In the plan</span>` : ""}</span>${o.name && o.note ? `<span class="note">${esc(o.note)}</span>` : ""}</div>
+    </button>`;
+  };
+
+  $("main").innerHTML = D.sections.map((s, si) => `
+    <section class="screen" id="s${si}">
+      <h2>${esc(s.screen)}</h2>
+      ${s.line ? `<p class="line">${esc(s.line)}</p>` : ""}
+      ${s.slots.map(sl => `
+        <div class="slot">
+          <header><h3>${esc(sl.label)}</h3>${sl.use ? `<p>${esc(sl.use)}</p>` : ""}</header>
+          <div class="opts" role="radiogroup" aria-label="${esc(sl.label)}">${sl.options.map((o, i) => optCard(sl, o, i)).join("")}</div>
+        </div>`).join("")}
+      ${(s.custom || []).length ? `<div class="customs">${s.custom.map(([n, w]) => `<div><b>${esc(n)}</b> <span>custom: ${esc(w)}</span></div>`).join("")}</div>` : ""}
+    </section>`).join("") +
+    (D.decisions && D.decisions.length ? `<section class="decide" id="decisions"><h2>Decisions</h2>${D.decisions.map(q => `
+      <div class="q"><b>${esc(q.question)}</b><div class="qopts" role="radiogroup" aria-label="${esc(q.question)}">${q.options.map((o, i) => `<button type="button" role="radio" data-q="${esc(q.id)}" data-i="${i}" aria-checked="false">${esc(o)}${i === (q.default || 0) ? " (recommended)" : ""}</button>`).join("")}</div></div>`).join("")}</section>` : "");
+
+  const slots = {}; D.sections.forEach(s => s.slots.forEach(sl => slots[sl.id] = { ...sl, screen: s.screen }));
+  const qs = {}; (D.decisions || []).forEach(q => qs[q.id] = q);
+  const reset = () => {
+    Object.values(slots).forEach(sl => pick[sl.id] = sl.default || 0);
+    Object.values(qs).forEach(q => dec[q.id] = q.default || 0);
+  };
+  reset();
+  Object.entries(saved.pick || {}).forEach(([k, v]) => { if (slots[k] && slots[k].options[v]) pick[k] = v; });
+  Object.entries(saved.dec || {}).forEach(([k, v]) => { if (qs[k] && qs[k].options[v] != null) dec[k] = v; });
+
+  const render = () => {
+    document.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-checked", String(pick[b.dataset.slot] === +b.dataset.i)));
+    document.querySelectorAll("[data-q]").forEach(b => b.setAttribute("aria-checked", String(dec[b.dataset.q] === +b.dataset.i)));
+    document.querySelectorAll(".opt.is-pro").forEach(b => b.classList.toggle("hide", freeOnly));
+    const changed = Object.values(slots).filter(sl => pick[sl.id] !== (sl.default || 0)).length;
+    const n = Object.keys(slots).length;
+    $("status").innerHTML = `<b>${n} components picked</b> · ${changed ? `${changed} changed from the plan` : "all as in the plan"}. Copy the prompt and paste it back in the chat.`;
+    try { localStorage.setItem(KEY, JSON.stringify({ pick, dec })); } catch {}
+  };
+
+  document.addEventListener("click", e => {
+    const o = e.target.closest(".opt");
+    if (o) { pick[o.dataset.slot] = +o.dataset.i; render(); return; }
+    const q = e.target.closest("[data-q]");
+    if (q) { dec[q.dataset.q] = +q.dataset.i; render(); return; }
+    if (e.target.id === "freeOnly") {
+      freeOnly = !freeOnly; e.target.setAttribute("aria-pressed", String(freeOnly));
+      if (freeOnly) Object.values(slots).forEach(sl => { if (sl.options[pick[sl.id]]?.pro) { const f = sl.options.findIndex(x => !x.pro); if (f >= 0) pick[sl.id] = f; } });
+      render();
+    }
+  });
+  document.addEventListener("keydown", e => {
+    const o = e.target.closest && e.target.closest(".opt, [data-q]");
+    if (!o || !["ArrowRight","ArrowLeft","ArrowDown","ArrowUp"].includes(e.key)) return;
+    const sibs = [...o.parentElement.children].filter(x => !x.classList.contains("hide"));
+    const i = sibs.indexOf(o) + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1);
+    const t = sibs[(i + sibs.length) % sibs.length]; t.focus(); t.click(); e.preventDefault();
+  });
+  $("reset").onclick = () => { reset(); render(); };
+
+  const prompt = () => {
+    const lines = [D.promptIntro || `Build following the plan we agreed on, with these ${D.library} components:`, ""];
+    D.sections.forEach(s => {
+      lines.push(s.screen);
+      s.slots.forEach(sl => {
+        const o = sl.options[pick[sl.id]];
+        lines.push(o.name ? `- ${sl.label}: ${o.title}${o.pro ? " (Pro)" : ""}${o.docs ? ` - ${o.docs}` : ""}` : `- ${sl.label}: build it custom (${o.note || "from free parts"})`);
+      });
+      (s.custom || []).forEach(([n, w]) => lines.push(`- ${n}: custom, as planned (${w})`));
+      lines.push("");
+    });
+    if (D.decisions && D.decisions.length) {
+      lines.push("Decisions");
+      D.decisions.forEach(q => lines.push(`- ${q.question} ${q.options[dec[q.id]]}`));
+      lines.push("");
+    }
+    lines.push(D.promptOutro || "Use these exact components, keep everything else from the plan, and start the build.");
+    return lines.join("\n");
+  };
+  const tryCopy = async text => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+  $("copy").onclick = async () => {
+    const text = prompt(); $("out").value = text;
+    const ok = await tryCopy(text);
+    $("dlgmsg").textContent = ok ? "Copied. Paste it in the chat with Claude to start the build." : "Select all and copy it, then paste it in the chat with Claude.";
+    $("dlg").showModal(); if (!ok) $("out").select();
+  };
+  $("copy2").onclick = async () => { const ok = await tryCopy($("out").value); if (!ok) { $("out").select(); } $("dlgmsg").textContent = ok ? "Copied." : "Select all and copy it."; };
+  $("close").onclick = () => $("dlg").close();
+  render();
+}
+</script>
+</body>
+</html>
