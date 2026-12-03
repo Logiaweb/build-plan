@@ -58,7 +58,7 @@ The page shows each screen with its slots, the pictures side by side (one or sev
 
 In the chat, give only the link and this line:
 
-"Pick a component for each slot (the plan's choice is already selected; click a card's round tick to keep more than one), answer the decisions, then press Copy the build prompt and paste it here."
+"Pick a component for each slot (the plan's choice is already selected; click a card to add it or remove it, you can keep more than one), answer the decisions, then press Copy the build prompt and paste it here."
 
 Build nothing until the prompt comes back. When it does, build with exactly those components (when a slot lists several "together", use each where it fits, for example a user menu and a team switcher side by side); if something has to change during the build, say what and why in one line.
 
