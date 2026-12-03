@@ -12,4 +12,4 @@ Node.js and Python 3 (Pillow optional, it makes the pictures lighter). The compo
 
 ## Font
 
-The page uses the Logiaweb look. The Inter Tight font is by The Inter Project Authors and Instrument Serif by The Instrument Serif Project Authors, under the SIL Open Font License (`assets/OFL-*.txt`).
+The page uses the Logiaweb look. The Inter Tight font is by The Inter Project Authors, under the SIL Open Font License (`assets/OFL.txt`).

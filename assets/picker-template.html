@@ -15,7 +15,8 @@ LOGIAWEB_STYLE
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--lw-font);overflow-x:clip;padding-bottom:110px}
-h1,h2,h3{font-weight:600;margin:0;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+h1,h2,h3{font-weight:600;margin:0;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+h1{letter-spacing:-.045em}
 h1{font-size:clamp(34px,5vw,54px)}
 h2{font-size:clamp(24px,2.6vw,30px)}
 h3{font-size:18px}
@@ -47,10 +48,10 @@ details.fit[open] summary::after{content:" -"}
 .slot header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:14px}
 .slot header p{color:var(--mute);font-size:15px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.opt{position:relative;text-align:left;border:1.5px solid transparent;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--lw-shadow);padding:0;cursor:pointer;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.opt{position:relative;text-align:left;border:1.5px solid transparent;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fcfcfc 100%);box-shadow:var(--lw-shadow);padding:0;cursor:pointer;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
 .opt:hover{border-color:#d6d6d6}
 .opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.opt[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.opt[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink),0 12px 40px rgba(0,0,0,.06)}
 .opt .pic{height:210px;background:var(--lw-inset);display:flex;align-items:center;justify-content:center;padding:12px}
 .opt img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;display:block}
 .opt .none{color:#8a8a8a;font-size:15px;text-align:center;padding:16px;line-height:1.4}
@@ -94,7 +95,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 </head>
 <body>
 <header class="wrap top">
-  <p class="lw-mark" style="margin-bottom:28px;color:var(--lw-mute)">Logiaweb</p>
+  <p class="lw-mark" style="margin-bottom:28px">/ logiaweb</p>
   <h1 id="title"></h1>
   <p class="lede" id="summary"></p>
   <p class="lede" style="color:var(--mute)">The plan's pick is already selected. Click a card to add it, click a selected card to remove it. Slots marked "Pick one" keep a single choice.</p>
