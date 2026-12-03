@@ -1,9 +1,11 @@
 ---
 name: build-plan
-description: Right before building a site or app, turn everything the project has (brief, research, strategy, style guide, wireframes, the chosen component library) into one visual build plan the user can read in two minutes and approve - what gets built, screen by screen which library components are used and what is custom and why, how the style guide maps onto the library, demo data, images, what's left out of version 1, and the few decisions only the user can make. Use when the user says to plan the build, "plan first", "what's the plan", or is about to start building from a Stage export or a set of project docs.
+description: Right before building a web app (a product with screens, not a landing page), turn everything the project has (brief, research, strategy, style guide, wireframes, the chosen component library) into one visual build plan the user can read in two minutes and approve - what gets built, screen by screen which library components are used and what is custom and why, how the style guide maps onto the library, demo data, images, what's left out of version 1, and the few decisions only the user can make. Use when the user says to plan the build, "plan first", "what's the plan", or is about to start building a web app from a Stage export or a set of project docs. For landing pages and marketing sites, use landing-directions instead.
 ---
 
 # Build plan
+
+For web apps only (dashboards, tools, member areas: products with screens and states). For a landing page or marketing site, use landing-directions instead.
 
 Before writing any code, show the plan as one clean page. The user should see what will be built and how, and answer a few questions, before a single file changes. Build nothing until they say go.
 
@@ -11,7 +13,7 @@ Before writing any code, show the plan as one clean page. The user should see wh
 
 - If the Stage MCP is connected, get the project's build brief (`get_build_brief`). Also read every file in the project folder: `AGENTS.md`, `project.md`, `skills.md`, research, strategy, moodboard, style guide, flows, wireframes, and the files in `assets/`.
 - **The component library.** If the docs name one (in `skills.md` or by the user), open its documentation before planning. Use its machine-readable docs first if it has them (`llms.txt`, a registry, an MCP server or an agent skill). Find out: its stack and styling system (Tailwind, CSS modules, CSS variables), how it installs, how its theme tokens work, and **which components are free and which are paid**. If the user hasn't said whether they own the paid tier, plan with free parts and ask.
-- If something already exists (a landing page, an earlier version), look at it so the app matches it.
+- If the product already has a landing page or an earlier version, look at it so the app matches it.
 - If there's no brief, strategy or style guide, say so in one line and ask whether to continue. Don't invent requirements.
 
 ## 2. Write the plan
